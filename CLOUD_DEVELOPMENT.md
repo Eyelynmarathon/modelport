@@ -106,6 +106,7 @@ npm run cloud:logs
 ## 五、常用命令
 
 ```bash
+npm run cloud:repair
 npm run cloud:status
 npm run cloud:doctor
 npm run cloud:logs
@@ -113,6 +114,15 @@ npm run cloud:restart
 npm run cloud:stop
 npm run cloud:start
 ```
+
+如果端口 `3000` 打开后显示 HTTP 502，执行：
+
+```bash
+git pull origin main
+npm run cloud:repair
+```
+
+看到 `ModelPort is healthy` 后刷新网页。
 
 创建客户 Key 时不要开放远程管理员接口，直接在 Codespace 终端执行：
 

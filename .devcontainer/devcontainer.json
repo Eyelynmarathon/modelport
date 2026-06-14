@@ -14,7 +14,7 @@
     "MODELPORT_CLOUD": "true"
   },
   "postCreateCommand": "node scripts/setup-cloud.js",
-  "postStartCommand": "bash scripts/cloud-service.sh start",
+  "postStartCommand": "node scripts/setup-cloud.js && bash scripts/cloud-service.sh start",
   "postAttachCommand": "bash scripts/cloud-welcome.sh",
   "remoteUser": "node",
   "updateRemoteUserUID": false,

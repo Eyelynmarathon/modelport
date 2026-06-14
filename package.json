@@ -19,6 +19,7 @@
     "cloud:start": "bash scripts/cloud-service.sh start",
     "cloud:stop": "bash scripts/cloud-service.sh stop",
     "cloud:restart": "bash scripts/cloud-service.sh restart",
+    "cloud:repair": "bash scripts/cloud-repair.sh",
     "cloud:status": "bash scripts/cloud-service.sh status",
     "cloud:logs": "bash scripts/cloud-service.sh logs",
     "cloud:doctor": "node scripts/cloud-doctor.js",

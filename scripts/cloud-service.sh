@@ -11,6 +11,14 @@ ENV_FILE="$ROOT_DIR/.env.cloud"
 
 mkdir -p "$RUNTIME_DIR"
 
+ensure_config() {
+  if [[ ! -f "$ENV_FILE" ]]; then
+    echo "Cloud configuration is missing; creating .env.cloud..."
+    cd "$ROOT_DIR"
+    node scripts/setup-cloud.js
+  fi
+}
+
 is_running() {
   local pid_file="$1"
   [[ -f "$pid_file" ]] && kill -0 "$(cat "$pid_file")" 2>/dev/null
@@ -35,10 +43,15 @@ stop_process() {
 
 start_app() {
   if is_running "$APP_PID_FILE"; then
-    echo "ModelPort is already running (PID $(cat "$APP_PID_FILE"))."
-    return
+    if curl -fsS http://127.0.0.1:3000/health >/dev/null 2>&1; then
+      echo "ModelPort is already running (PID $(cat "$APP_PID_FILE"))."
+      return
+    fi
+    echo "Removing a stale ModelPort process record."
+    rm -f "$APP_PID_FILE"
   fi
 
+  ensure_config
   cd "$ROOT_DIR"
   nohup node --env-file="$ENV_FILE" src/index.js >"$APP_LOG" 2>&1 &
   echo $! >"$APP_PID_FILE"
@@ -106,6 +119,7 @@ show_status() {
 
 case "${1:-start}" in
   start)
+    ensure_config
     start_app
     start_tunnel
     ;;
