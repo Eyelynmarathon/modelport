@@ -1,0 +1,24 @@
+{
+  "source": "Xiaomi MiMo Max token plan screenshot supplied on 2026-06-13",
+  "openaiBaseUrl": "https://token-plan-cn.xiaomimimo.com/v1",
+  "anthropicBaseUrl": "https://token-plan-cn.xiaomimimo.com/anthropic",
+  "usagePolicy": "interactive-tools-only",
+  "chatModelsEnabledInGateway": [
+    "mimo-v2.5-pro",
+    "mimo-v2.5"
+  ],
+  "otherPlanModels": [
+    { "id": "mimo-v2.5-asr", "capability": "speech-to-text" },
+    { "id": "mimo-v2.5-tts-voiceclone", "capability": "voice-cloning" },
+    { "id": "mimo-v2.5-tts-voicedesign", "capability": "voice-design" },
+    { "id": "mimo-v2.5-tts", "capability": "text-to-speech" },
+    { "id": "mimo-v2-pro", "capability": "chat-legacy" },
+    { "id": "mimo-v2-omni", "capability": "multimodal-legacy" },
+    { "id": "mimo-v2-tts", "capability": "text-to-speech-legacy" }
+  ],
+  "notes": [
+    "The plan UI says the key is limited to compatible AI programming and agent tools.",
+    "ASR, TTS and Omni require capability-specific request/response handling and are not exposed through chat/completions.",
+    "The V2 Flash and TTS families are scheduled to move to V2.5 pricing on 2026-06-18 and legacy names are scheduled to be removed on 2026-06-30."
+  ]
+}

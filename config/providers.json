@@ -1,0 +1,52 @@
+{
+  "models": [
+    {
+      "id": "deepseek-fast",
+      "provider": "deepseek",
+      "upstreamModel": "deepseek-v4-flash",
+      "baseUrl": "https://api.deepseek.com",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "inputUsdPerMillion": 0.2,
+      "outputUsdPerMillion": 0.4,
+      "maxOutputTokens": 32768,
+      "enabled": true
+    },
+    {
+      "id": "qwen-balanced",
+      "provider": "dashscope-us",
+      "upstreamModel": "qwen3.7-plus",
+      "baseUrl": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
+      "apiKeyEnv": "DASHSCOPE_API_KEY",
+      "inputUsdPerMillion": 1,
+      "outputUsdPerMillion": 4,
+      "maxOutputTokens": 8192,
+      "enabled": true
+    },
+    {
+      "id": "mimo-v2.5-pro",
+      "provider": "xiaomi-mimo",
+      "upstreamModel": "mimo-v2.5-pro",
+      "baseUrl": "https://token-plan-cn.xiaomimimo.com/v1",
+      "apiKeyEnv": "MIMO_API_KEY",
+      "enableEnv": "ENABLE_MIMO_TOOL_MODE",
+      "inputUsdPerMillion": 1,
+      "outputUsdPerMillion": 4,
+      "maxOutputTokens": 32768,
+      "usagePolicy": "interactive-tools-only",
+      "enabled": true
+    },
+    {
+      "id": "mimo-v2.5",
+      "provider": "xiaomi-mimo",
+      "upstreamModel": "mimo-v2.5",
+      "baseUrl": "https://token-plan-cn.xiaomimimo.com/v1",
+      "apiKeyEnv": "MIMO_API_KEY",
+      "enableEnv": "ENABLE_MIMO_TOOL_MODE",
+      "inputUsdPerMillion": 1,
+      "outputUsdPerMillion": 4,
+      "maxOutputTokens": 32768,
+      "usagePolicy": "interactive-tools-only",
+      "enabled": true
+    }
+  ]
+}

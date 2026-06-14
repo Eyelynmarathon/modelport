@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="统一管理 DeepSeek、Qwen 与 MiMo 的轻量 AI 网关控制台">
+    <title>ModelPort | AI Gateway</title>
+    <link rel="stylesheet" href="/assets/app.css">
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/" aria-label="ModelPort 首页">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>ModelPort</span>
+        </a>
+
+        <nav class="nav-list" aria-label="主导航">
+          <button class="nav-item active" data-view="playground">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9h8M8 13h5M6 19l-3 2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6Z"/></svg>
+            <span>模型对话</span>
+          </button>
+          <button class="nav-item" data-view="usage">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
+            <span>用量明细</span>
+          </button>
+          <button class="nav-item" data-view="docs">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1v5h5M8 13h7m-7 4h7"/></svg>
+            <span>快速接入</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="eyebrow">Gateway endpoint</span>
+          <code id="endpointText">http://localhost:3000/v1</code>
+          <button class="text-button" id="copyEndpoint">复制地址</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="status-dot" id="sidebarStatus"></span>
+          <div>
+            <strong id="sidebarStatusText">正在连接</strong>
+            <small>Gateway v0.2.0</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menuButton" aria-label="打开菜单">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <div>
+            <p class="page-kicker">AI Gateway Console</p>
+            <h1 id="pageTitle">模型对话</h1>
+          </div>
+          <div class="topbar-actions">
+            <div class="live-pill"><span></span><b id="modelCount">0</b> 个模型在线</div>
+            <button class="primary-button compact" id="connectButton">
+              <svg viewBox="0 0 24 24"><path d="M15 7a4 4 0 1 0-7.46 2H2v4h3v3h3v3h4l2.46-2.46A4 4 0 0 0 15 7Z"/></svg>
+              <span>连接 API Key</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="playgroundView">
+          <div class="metric-grid">
+            <article class="metric-card accent-card">
+              <div class="metric-icon coral"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              <div><span>可用余额</span><strong id="balanceValue">$0.000000</strong></div>
+              <small id="balanceHint">连接客户 Key 后显示</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon violet"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h8l-1 8 9-12h-8l1-8Z"/></svg></div>
+              <div><span>累计调用</span><strong id="requestValue">0</strong></div>
+              <small>最近 200 条记录</small>
+            </article>
+            <article class="metric-card">
+              <div class="metric-icon mint"><svg viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg></div>
+              <div><span>累计 Token</span><strong id="tokenValue">0</strong></div>
+              <small>输入与输出合计</small>
+            </article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="panel chat-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Playground</span>
+                  <h2>开始一次模型调用</h2>
+                </div>
+                <label class="model-select-wrap">
+                  <span>当前模型</span>
+                  <select id="modelSelect" disabled>
+                    <option value="">暂无可用模型</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="messages" id="messages" aria-live="polite">
+                <div class="welcome-message" id="welcomeMessage">
+                  <div class="welcome-orbit"><span></span><span></span><span></span></div>
+                  <p class="eyebrow">Unified intelligence</p>
+                  <h3>一个入口，连接多种模型</h3>
+                  <p>连接 API Key 后即可测试 DeepSeek、Qwen 和 MiMo。每次调用都会自动记录 Token 与费用。</p>
+                  <div class="prompt-chips">
+                    <button data-prompt="帮我写一段简洁的英文产品介绍，语气专业自然。">产品文案</button>
+                    <button data-prompt="解释一下 API 网关的作用，并给出一个实际例子。">技术解释</button>
+                    <button data-prompt="把下面这句话翻译成自然的英文：我们的产品简单、可靠且价格合理。">中英翻译</button>
+                  </div>
+                </div>
+              </div>
+
+              <form class="composer" id="chatForm">
+                <textarea id="promptInput" rows="1" maxlength="12000" placeholder="输入你的问题，Enter 发送，Shift + Enter 换行" disabled></textarea>
+                <div class="composer-footer">
+                  <div class="composer-meta">
+                    <span class="stream-badge"><span></span> 流式输出</span>
+                    <span id="charCount">0 / 12000</span>
+                  </div>
+                  <button class="send-button" id="sendButton" type="submit" disabled aria-label="发送消息">
+                    <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Zm-11 11 4-4"/></svg>
+                  </button>
+                </div>
+              </form>
+            </section>
+
+            <aside class="panel side-panel">
+              <div class="panel-header tight">
+                <div><span class="eyebrow">Connection</span><h2>网关状态</h2></div>
+                <span class="connection-badge" id="connectionBadge">未连接</span>
+              </div>
+              <div class="connection-visual">
+                <div class="gateway-node"><span>MP</span><i></i></div>
+                <div class="connection-line"><span></span></div>
+                <div class="provider-stack">
+                  <span>D</span><span>Q</span><span>M</span>
+                </div>
+              </div>
+              <dl class="detail-list">
+                <div><dt>服务状态</dt><dd id="healthDetail">检测中</dd></div>
+                <div><dt>客户 Key</dt><dd id="keyDetail">未连接</dd></div>
+                <div><dt>预留金额</dt><dd id="reservedDetail">$0.000000</dd></div>
+                <div><dt>请求限额</dt><dd>30 / min</dd></div>
+              </dl>
+              <button class="secondary-button full" id="refreshButton">刷新状态</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="usageView">
+          <div class="panel table-panel">
+            <div class="panel-header">
+              <div><span class="eyebrow">Billing ledger</span><h2>最近用量明细</h2></div>
+              <button class="secondary-button" id="refreshUsage">刷新数据</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>时间</th><th>模型</th><th>供应商</th><th>输入</th><th>输出</th><th>费用</th><th>状态</th></tr></thead>
+                <tbody id="usageTable"><tr><td colspan="7" class="empty-cell">连接 API Key 后显示调用记录</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="docsView">
+          <div class="docs-grid">
+            <article class="panel docs-card hero-docs">
+              <span class="eyebrow">Three steps</span>
+              <h2>三步接入你的应用</h2>
+              <p>接口兼容 OpenAI Chat Completions，只需替换 Base URL、API Key 和模型名称。</p>
+              <ol class="step-list">
+                <li><span>01</span><div><strong>创建客户 Key</strong><p>点击右上角连接按钮，使用管理员 Key 创建测试账户。</p></div></li>
+                <li><span>02</span><div><strong>复制网关地址</strong><p>将 SDK 的 Base URL 设置为当前站点的 <code>/v1</code>。</p></div></li>
+                <li><span>03</span><div><strong>发送请求</strong><p>从模型列表选择公开别名，不需要关心上游具体地址。</p></div></li>
+              </ol>
+            </article>
+            <article class="panel code-card">
+              <div class="code-top"><span>JavaScript</span><button id="copyCode">复制代码</button></div>
+              <pre><code id="codeSample">const response = await fetch(
+  window.location.origin + '/v1/chat/completions',
+  {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      model: 'deepseek-fast',
+      messages: [
+        { role: 'user', content: 'Hello!' }
+      ]
+    })
+  }
+);</code></pre>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="connectModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="closeModal" aria-label="关闭">×</button>
+        <span class="eyebrow">Secure connection</span>
+        <h2 id="modalTitle">连接到网关</h2>
+        <p class="modal-intro">客户 Key 仅保存在当前浏览器会话中，关闭浏览器后自动清除。</p>
+
+        <form id="connectForm" class="form-stack">
+          <label><span>客户 API Key</span><input id="clientKeyInput" type="password" autocomplete="off" placeholder="sk_live_..."></label>
+          <button class="primary-button full" type="submit">保存并连接</button>
+        </form>
+
+        <div class="form-divider" id="localAdminDivider"><span>本地开发快速创建</span></div>
+
+        <form id="createKeyForm" class="form-stack">
+          <label><span>管理员 Key</span><input id="adminKeyInput" type="password" autocomplete="off" placeholder="读取 .env 中的 ADMIN_KEY"></label>
+          <div class="form-row">
+            <label><span>账户名称</span><input id="customerNameInput" value="local-developer" maxlength="100"></label>
+            <label><span>初始额度（USD）</span><input id="creditInput" type="number" min="0.01" step="0.01" value="5"></label>
+          </div>
+          <button class="secondary-button full" type="submit">创建测试 Key</button>
+        </form>
+        <p class="form-message" id="formMessage"></p>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/assets/app.js"></script>
+  </body>
+</html>

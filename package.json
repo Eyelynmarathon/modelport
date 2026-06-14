@@ -1,0 +1,42 @@
+{
+  "name": "china-llm-gateway",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "A small OpenAI-compatible gateway for approved Chinese LLM providers.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "setup:production": "node scripts/setup-production.js",
+    "configure:mimo": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/configure-mimo.ps1",
+    "configure:tunnel": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/configure-tunnel.ps1",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-local.ps1",
+    "doctor": "node --env-file=.env.production scripts/doctor.js",
+    "cloud:setup": "node scripts/setup-cloud.js",
+    "cloud:start": "bash scripts/cloud-service.sh start",
+    "cloud:stop": "bash scripts/cloud-service.sh stop",
+    "cloud:restart": "bash scripts/cloud-service.sh restart",
+    "cloud:status": "bash scripts/cloud-service.sh status",
+    "cloud:logs": "bash scripts/cloud-service.sh logs",
+    "cloud:doctor": "node scripts/cloud-doctor.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "prod:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-production.ps1",
+    "prod:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-local-production.ps1",
+    "prod:status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/status-local-production.ps1",
+    "tunnel:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-tunnel.ps1",
+    "tunnel:stop": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/stop-tunnel.ps1",
+    "tunnel:status": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/status-tunnel.ps1",
+    "tunnel:quick": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-quick-tunnel.ps1",
+    "tunnel:quick:start": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-quick-tunnel-background.ps1",
+    "key:create:production": "node --env-file=.env.production scripts/create-key.js",
+    "backup:production": "node --env-file=.env.production scripts/backup.js",
+    "check:production": "node --env-file=.env.production scripts/check-production.js",
+    "smoke": "node scripts/smoke.js",
+    "verify:site": "node --env-file-if-exists=.env scripts/verify-site.js",
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/server.js && node --check src/database.js && node --check src/static.js && node --check public/assets/app.js && node --check scripts/setup.js && node --check scripts/setup-production.js && node --check scripts/setup-cloud.js && node --check scripts/create-key.js && node --check scripts/backup.js && node --check scripts/check-production.js && node --check scripts/doctor.js && node --check scripts/cloud-doctor.js && node --check scripts/smoke.js && node --check scripts/verify-site.js"
+  }
+}

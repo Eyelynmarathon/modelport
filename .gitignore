@@ -1,0 +1,14 @@
+.env
+.env.production
+.env.cloud
+.env.tunnel
+.runtime/
+.cloud-runtime/
+backups/
+tools/
+data/
+node_modules/
+npm-debug.log*
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

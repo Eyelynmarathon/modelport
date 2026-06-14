@@ -1,0 +1,43 @@
+{
+  "name": "ModelPort Cloud Development",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "ModelPort Web Console",
+      "protocol": "http",
+      "onAutoForward": "openBrowserOnce",
+      "visibility": "public"
+    }
+  },
+  "containerEnv": {
+    "MODELPORT_CLOUD": "true"
+  },
+  "postCreateCommand": "node scripts/setup-cloud.js",
+  "postStartCommand": "bash scripts/cloud-service.sh start",
+  "postAttachCommand": "bash scripts/cloud-welcome.sh",
+  "remoteUser": "node",
+  "updateRemoteUserUID": true,
+  "init": true,
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "2gb",
+    "storage": "16gb"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "files.encoding": "utf8",
+        "editor.formatOnSave": true,
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}
