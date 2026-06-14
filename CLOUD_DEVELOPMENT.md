@@ -27,6 +27,14 @@ Codespace 创建后会自动执行：
 3. 启动 ModelPort。
 4. 转发并打开端口 `3000` 的 HTTPS 预览地址。
 
+如果创建日志曾显示 `no matching manifest` 或终端提示 `npm: command not found`，说明旧容器构建失败并进入了恢复模式。拉取最新代码后按 `Ctrl+Shift+P`，运行：
+
+```text
+Codespaces: Rebuild Container
+```
+
+重建完成后执行 `node --version`，应显示 `v24.x`。
+
 官方 Dev Container 规范允许使用 `forwardPorts` 和 `portsAttributes` 自动转发并打开 Web 端口。
 
 ## 二、配置模型密钥

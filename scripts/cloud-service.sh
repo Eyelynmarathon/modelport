@@ -67,8 +67,8 @@ start_tunnel() {
     return
   fi
   if ! command -v cloudflared >/dev/null 2>&1; then
-    echo "cloudflared is not installed; custom domain tunnel was skipped." >&2
-    return 1
+    echo "cloudflared is not installed; custom domain tunnel was skipped. The Codespaces HTTPS preview remains available." >&2
+    return
   fi
   if is_running "$TUNNEL_PID_FILE"; then
     echo "Cloudflare Tunnel is already running (PID $(cat "$TUNNEL_PID_FILE"))."

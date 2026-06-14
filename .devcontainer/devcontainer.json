@@ -1,9 +1,6 @@
 {
   "name": "ModelPort Cloud Development",
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
+  "image": "node:24-bookworm",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
@@ -20,7 +17,7 @@
   "postStartCommand": "bash scripts/cloud-service.sh start",
   "postAttachCommand": "bash scripts/cloud-welcome.sh",
   "remoteUser": "node",
-  "updateRemoteUserUID": true,
+  "updateRemoteUserUID": false,
   "init": true,
   "hostRequirements": {
     "cpus": 2,
